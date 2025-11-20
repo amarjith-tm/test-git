@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array student</title>
+</head>
+<style>
+    .highScore {
+        color: green;
+    }
+</style>
+
+<body>
+    <h1>Student List</h1>
+    <button id="sortBtn">Sort by Marks</button>
+    <ul id="studentsList"></ul>
+    <script>
+        const students = [
+            { name: "John", marks: 85 },
+            { name: "Rahul", marks: 72 },
+            { name: "Sara", marks: 91 },
+            { name: "Aisha", marks: 65 }
+        ];
+        function showPoints() {
+            const lists = document.getElementById("studentsList");
+            lists.innerHTML = "";
+            students.forEach(s => {
+                const li = document.createElement("li");
+                li.textContent = `${s.name} ${s.marks}`;
+                if (s.marks > 80) {
+                    li.classList.add("highScore")
+                } else {
+                }
+                lists.appendChild(li);
+            });
+            //Sort by marks button
+            document.getElementById("sortBtn").addEventListener("click", () => {
+                students.sort((low, high) => high.marks - low.marks); //high to low
+                showPoints();
+            })
+        }
+        //show Display
+        showPoints();
+    </script>
+</body>
+
+</html>
